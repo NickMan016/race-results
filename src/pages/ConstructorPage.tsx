@@ -98,7 +98,7 @@ export const ConstructorPage = () => {
           />
           <div className="mt-3">
             <div className="text-2xl text-center font-semibold mb-2">{`${constructor?.name}`}</div>
-            <div>Natioanlity: {constructor?.nationality}</div>
+            <div>Nationality: {constructor?.nationality}</div>
             {/* <div>Championships: {!loadDriverChampionships ? 'N/A' : driverChampionships}</div> */}
           </div>
         </ContentSectionWithoutTitle>

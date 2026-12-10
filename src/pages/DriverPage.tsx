@@ -123,7 +123,7 @@ export const DriverPage = () => {
                   </div>
                 )}
                 <div>Number: {driver?.permanentNumber || "Not Number"}</div>
-                <div>Natioanlity: {driver?.nationality}</div>
+                <div>Nationality: {driver?.nationality}</div>
                 <div>
                   Date of Birth:&nbsp;
                   {driver?.dateOfBirth !== "" ? moment(driver?.dateOfBirth).format("MMMM DD, YYYY") : 'N/A'}
