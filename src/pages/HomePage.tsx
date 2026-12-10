@@ -1,7 +1,9 @@
 import { useEffect } from "react";
 
 import {
+  selectLoadContent,
   selectQualifyingRace,
+  selectRace,
   useLazyGetConstructorStandingsQuery,
   useLazyGetDriverStandingsQuery,
   useLazyGetRaceQuery,
@@ -16,6 +18,7 @@ import {
   ContentSectionRace,
   ContentSectionResultsQualifying,
   ContentSectionResultsRace,
+  ContentSectionSeasonChampions,
 } from "../components/content";
 import { useSelector } from "react-redux";
 
@@ -27,6 +30,10 @@ export const HomePage = () => {
   const [getQualifying] = useLazyGetResultsQualifyingQuery();
   const [getResults] = useLazyGetResultsQuery();
   const raceQualifying = useSelector(selectQualifyingRace);
+  const nextRace = useSelector(selectRace);
+  const { loadRace } = useSelector(selectLoadContent);
+  // With no next race on the calendar, the season is over
+  const seasonOver = loadRace && nextRace.round === "";
 
   useEffect(() => {
     getRaces("current");
@@ -60,7 +67,7 @@ export const HomePage = () => {
   return (
     <div className="grid grid-cols-6 gap-0 lg:gap-5">
       <div className="col-span-6 xl:col-span-4">
-        <ContentSectionRace />
+        {seasonOver ? <ContentSectionSeasonChampions /> : <ContentSectionRace />}
         {raceQualifying.QualifyingResults.length === 0 ? (
           <ContentSectionResultsRace />
         ) : (

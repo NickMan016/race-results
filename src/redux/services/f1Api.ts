@@ -57,6 +57,21 @@ export const f1Api = createApi({
         return { data: { MRData: { StandingsTable: { StandingsLists } } } as any };
       },
     }),
+    // Poles and fastest laps are not in the standings, so count them from the filtered totals
+    getDriverSeasonStats: builder.query({
+      async queryFn({ season, driverId }: GetDriverResultsProps, _api, _extra, baseQuery) {
+        const poles = await baseQuery(`${season}/drivers/${driverId}/qualifying/1.json?limit=1`);
+        if (poles.error) return { error: poles.error };
+        const fastest = await baseQuery(`${season}/drivers/${driverId}/fastest/1/results.json?limit=1`);
+        if (fastest.error) return { error: fastest.error };
+        return {
+          data: {
+            poles: Number((poles.data as any).MRData.total),
+            fastestLaps: Number((fastest.data as any).MRData.total),
+          },
+        };
+      },
+    }),
     getConstructorSeasons: builder.query({
       query: (constructorId: string) => `constructors/${constructorId}/seasons.json?limit=100`,
     }),
@@ -81,5 +96,6 @@ export const {
   useLazyGetDriverResultsQuery,
   useLazyGetDriverChampionshipsQuery,
   useLazyGetConstructorSeasonsQuery,
-  useLazyGetConstructorResultsQuery
+  useLazyGetConstructorResultsQuery,
+  useGetDriverSeasonStatsQuery,
 } = f1Api;
