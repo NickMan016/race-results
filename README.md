@@ -16,20 +16,6 @@ Race Results is a Formula 1 web app for following the current season and browsin
 - **Light and dark themes**, remembered between visits.
 - **Responsive** layout for desktop and mobile.
 
-## Screenshots
-
-| Home (light) | Home (dark) |
-|---|---|
-| ![Home page in the light theme](docs/screenshots/01-home-light.png) | ![Home page in the dark theme](docs/screenshots/01-home-dark.png) |
-| **Race results** | **Driver** |
-| ![Race page with the race and qualifying results](docs/screenshots/07-race-dark.png) | ![Driver page with the season's races](docs/screenshots/03-driver-light.png) |
-
-| Mobile: home | Mobile: drivers | Mobile: menu |
-|---|---|---|
-| ![Home page on mobile](docs/screenshots/01-home-mobile.png) | ![Drivers list on mobile](docs/screenshots/02-drivers-mobile.png) | ![Side menu on mobile](docs/screenshots/00-menu-mobile.png) |
-
-More screenshots of every page, in both themes and on mobile, are in [`docs/screenshots`](docs/screenshots).
-
 ## Tech stack
 
 - **React 18** and **TypeScript**, built with **Vite**
@@ -79,10 +65,6 @@ Race Results es una aplicación web de Fórmula 1 para seguir la temporada actua
 - **Pilotos y escuderías**: listas por temporada y equipo, y una página de cada uno con sus temporadas, resultados, victorias, podios, poles, vueltas rápidas y títulos.
 - **Tema claro y oscuro**, que se recuerda entre visitas.
 - **Diseño adaptable** a computadora y celular.
-
-### Capturas
-
-Las capturas de pantalla están [arriba](#screenshots), y todas las páginas en ambos temas y en celular están en [`docs/screenshots`](docs/screenshots).
 
 ### Tecnologías
 
