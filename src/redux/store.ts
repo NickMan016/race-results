@@ -9,7 +9,7 @@ import { FLUSH, PAUSE, PERSIST, PURGE, REGISTER, REHYDRATE, persistReducer } fro
 import storage from "redux-persist/es/storage";
 
 // import services
-import { countriesApi, f1Api, f1InfoApi } from "./services";
+import { f1Api, f1InfoApi } from "./services";
 
 // import features
 import { f1InfoReducer, f1Reducer } from "./features";
@@ -18,7 +18,6 @@ const reducer = combineReducers({
   f1: f1Reducer,
   f1Info: f1InfoReducer,
   [f1Api.reducerPath]: f1Api.reducer,
-  [countriesApi.reducerPath]: countriesApi.reducer,
   [f1InfoApi.reducerPath]: f1InfoApi.reducer
 });
 
@@ -28,7 +27,7 @@ const persistedReducer = persistReducer(
     key: "race-results",
     storage,
     // RTK Query caches should not be persisted
-    blacklist: [f1Api.reducerPath, countriesApi.reducerPath, f1InfoApi.reducerPath],
+    blacklist: [f1Api.reducerPath, f1InfoApi.reducerPath],
   },
   reducer
 );
@@ -42,7 +41,6 @@ export const store = configureStore({
       },
     })
     .concat(f1Api.middleware)
-    .concat(countriesApi.middleware)
     .concat(f1InfoApi.middleware)
 });
 

@@ -10,14 +10,13 @@ import {
   selectQualifyingRace,
   selectRaceSelected,
   selectResultsRace,
-  useGetFlagsByCountryQuery,
   useLazyGetResultsQualifyingQuery,
   useLazyGetResultsQuery,
 } from "../redux";
-import { useEffect, useState } from "react";
-import { CountriesAPIBaseResponse } from "../types";
+import { useEffect } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCircle } from "@fortawesome/free-solid-svg-icons";
+import { getFlagUrl } from "../utils/flags";
 
 const headTable: HeadTable[] = [
   { text: "Pos.", center: true },
@@ -55,11 +54,7 @@ export const AboutRacePage = () => {
   const raceResults = useSelector(selectResultsRace);
   const raceQualifying = useSelector(selectQualifyingRace);
   const { loadResults, loadQualifying } = useSelector(selectLoadContent);
-  const [flagUrl, setFlagUrl] = useState("");
-  const { data } = useGetFlagsByCountryQuery(
-    race?.Circuit.Location.country || "",
-    { skip: !race?.Circuit.Location.country }
-  ) as CountriesAPIBaseResponse;
+  const flagUrl = getFlagUrl(race?.Circuit.Location.country);
   const [getResults] = useLazyGetResultsQuery();
   const [getQualifying] = useLazyGetResultsQualifyingQuery();
 
@@ -70,24 +65,6 @@ export const AboutRacePage = () => {
     }
   }, [race, getResults, getQualifying]);
 
-  useEffect(() => {
-    if (data !== undefined && race !== undefined) {
-      if (data.length > 1) {
-        for (let index = 0; index < data.length; index++) {
-          const element = data[index];
-          if (
-            element.name.common === race.Circuit.Location.country ||
-            element.altSpellings.includes(race.Circuit.Location.country)
-          ) {
-            setFlagUrl(element.flags.svg);
-            break;
-          }
-        }
-      } else {
-        setFlagUrl(data[0].flags.svg);
-      }
-    }
-  }, [data, race]);
 
   return (
     <div className="grid grid-cols-6 gap-0 lg:gap-5">

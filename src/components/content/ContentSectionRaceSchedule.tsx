@@ -1,10 +1,9 @@
-import { useEffect, useState } from "react";
-import { CountriesAPIBaseResponse, Race } from "../../types";
+import { Race } from "../../types";
 import { ContentSection } from "./ContentSection";
-import { useGetFlagsByCountryQuery } from "../../redux";
 import moment from "moment";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faMinus } from "@fortawesome/free-solid-svg-icons";
+import { getFlagUrl } from "../../utils/flags";
 
 interface ContentSectionRaceScheduleProps {
   race: Race;
@@ -13,11 +12,7 @@ interface ContentSectionRaceScheduleProps {
 export const ContentSectionRaceSchedule = ({
   race,
 }: ContentSectionRaceScheduleProps) => {
-  const [flagUrl, setFlagUrl] = useState("");
-  const { data } = useGetFlagsByCountryQuery(
-    race.Circuit.Location.country,
-    { skip: !race.Circuit.Location.country }
-  ) as CountriesAPIBaseResponse;
+  const flagUrl = getFlagUrl(race.Circuit.Location.country);
   const datePractice = moment(
     `${race.FirstPractice?.date}T${
       race.FirstPractice?.time !== undefined
@@ -29,24 +24,6 @@ export const ContentSectionRaceSchedule = ({
     `${race.date}T${race.time !== undefined ? race.time : "23:59:00Z"}`
   );
 
-  useEffect(() => {
-    if (data !== undefined) {
-      if (data.length > 1) {
-        for (let index = 0; index < data.length; index++) {
-          const element = data[index];
-          if (
-            element.name.common === race.Circuit.Location.country ||
-            element.altSpellings.includes(race.Circuit.Location.country)
-          ) {
-            setFlagUrl(element.flags.svg);
-            break;
-          }
-        }
-      } else {
-        setFlagUrl(data[0].flags.svg);
-      }
-    }
-  }, [data, race.Circuit.Location.country]);
 
   return (
     <div className="col-span-6 xl:col-span-2">

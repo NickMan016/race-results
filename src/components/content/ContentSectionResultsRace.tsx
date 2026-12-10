@@ -4,14 +4,12 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 import { HeadTable, TableData } from "../tables";
 import { ContentSection } from "./ContentSection";
-import { CountriesAPIBaseResponse } from "../../types";
 import {
   selectLoadContent,
   selectResultsRace,
-  useGetFlagsByCountryQuery,
 } from "../../redux";
-import { useEffect, useState } from "react";
 import { ContentSectionLoading } from "./ContentSectionLoading";
+import { getFlagUrl } from "../../utils/flags";
 
 const headTable: HeadTable[] = [
   { text: "Pos.", center: true },
@@ -38,31 +36,8 @@ const allowedStatus = [
 export const ContentSectionResultsRace = () => {
   const raceResults = useSelector(selectResultsRace);
   const { loadResults } = useSelector(selectLoadContent);
-  const [flagUrl, setFlagUrl] = useState("");
-  const { data } = useGetFlagsByCountryQuery(
-    raceResults.Circuit.Location.country,
-    { skip: !raceResults.Circuit.Location.country }
-  ) as CountriesAPIBaseResponse;
+  const flagUrl = getFlagUrl(raceResults.Circuit.Location.country);
 
-  useEffect(() => {
-    if (data !== undefined) {
-      if (data.length > 1) {
-        for (let index = 0; index < data.length; index++) {
-          const element = data[index];
-          if (
-            element.name.common === raceResults.Circuit.Location.country ||
-            element.altSpellings.includes(raceResults.Circuit.Location.country)
-          ) {
-            setFlagUrl(element.flags.svg);
-            break;
-          }
-        }
-      } else {
-        setFlagUrl(data[0].flags.svg);
-      }
-    }
-    // data !== undefined && setFlagUrl(data[0].flags.svg);
-  }, [data, raceResults.Circuit.Location.country]);
 
   return (
     <>

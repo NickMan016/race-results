@@ -3,27 +3,23 @@ import { useSelector } from "react-redux";
 
 import { ContentSection } from "./ContentSection";
 import { ContentFormatDate } from "./ContentFormatDate";
-import { CountriesAPIBaseResponse, Race } from "../../types";
+import { Race } from "../../types";
 import {
   selectLoadContent,
   selectRace,
   selectRaces,
-  useGetFlagsByCountryQuery,
 } from "../../redux";
 import { ContentSectionLoading } from "./ContentSectionLoading";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCalendarXmark } from "@fortawesome/free-regular-svg-icons";
+import { getFlagUrl } from "../../utils/flags";
 
 export const ContentSectionRace = () => {
   const races = useSelector(selectRaces);
   const raceFind = useSelector(selectRace);
   const { loadRace } = useSelector(selectLoadContent);
   const [race, setRace] = useState<Race>();
-  const [flagUrl, setFlagUrl] = useState("");
-  const { data } = useGetFlagsByCountryQuery(
-    raceFind.Circuit.Location.country,
-    { skip: !raceFind.Circuit.Location.country }
-  ) as CountriesAPIBaseResponse;
+  const flagUrl = getFlagUrl(raceFind.Circuit.Location.country);
 
   useEffect(() => {
     const race = races.find((race) => {
@@ -34,24 +30,6 @@ export const ContentSectionRace = () => {
     // console.log(race);
   }, [raceFind, races]);
 
-  useEffect(() => {
-    if (data !== undefined) {
-      if (data.length > 1) {
-        for (let index = 0; index < data.length; index++) {
-          const element = data[index];
-          if (
-            element.name.common === raceFind.Circuit.Location.country ||
-            element.altSpellings.includes(raceFind.Circuit.Location.country)
-          ) {
-            setFlagUrl(element.flags.svg);
-            break;
-          }
-        }
-      } else {
-        setFlagUrl(data[0].flags.svg);
-      }
-    }
-  }, [data, raceFind.Circuit.Location.country]);
 
   return (
     <>

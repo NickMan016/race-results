@@ -1,14 +1,12 @@
 import { useSelector } from "react-redux";
 import { HeadTable, TableData } from "../tables";
 import { ContentSection } from "./ContentSection";
-import { CountriesAPIBaseResponse } from "../../types";
 import {
   selectLoadContent,
   selectQualifyingRace,
-  useGetFlagsByCountryQuery,
 } from "../../redux";
-import { useEffect, useState } from "react";
 import { ContentSectionLoading } from "./ContentSectionLoading";
+import { getFlagUrl } from "../../utils/flags";
 
 const headTable: HeadTable[] = [
   { text: "Pos.", center: true },
@@ -22,32 +20,8 @@ const headTable: HeadTable[] = [
 export const ContentSectionResultsQualifying = () => {
   const raceQualifying = useSelector(selectQualifyingRace);
   const { loadQualifying } = useSelector(selectLoadContent);
-  const [flagUrl, setFlagUrl] = useState("");
-  const { data } = useGetFlagsByCountryQuery(
-    raceQualifying.Circuit.Location.country,
-    { skip: !raceQualifying.Circuit.Location.country }
-  ) as CountriesAPIBaseResponse;
+  const flagUrl = getFlagUrl(raceQualifying.Circuit.Location.country);
 
-  useEffect(() => {
-    if (data !== undefined) {
-      if (data.length > 1) {
-        for (let index = 0; index < data.length; index++) {
-          const element = data[index];
-          if (
-            element.name.common === raceQualifying.Circuit.Location.country ||
-            element.altSpellings.includes(
-              raceQualifying.Circuit.Location.country
-            )
-          ) {
-            setFlagUrl(element.flags.svg);
-            break;
-          }
-        }
-      } else {
-        setFlagUrl(data[0].flags.svg);
-      }
-    }
-  }, [data, raceQualifying.Circuit.Location.country]);
 
   return (
     <>
