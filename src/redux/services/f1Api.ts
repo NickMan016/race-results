@@ -9,28 +9,48 @@ export const f1Api = createApi({
       query: () => 'current/seasons.json',
     }),
     getRaces: builder.query({
-      query: (season: string) => `${season}.json`,
+      query: (season: string) => `${season}.json?limit=100`,
     }),
     getRace: builder.query({
       query: ({ season, race }: GetRaceProps) => `${season}/${race}.json`,
     }),
     getDriverStandings: builder.query({
-      query: (season: string) => `${season}/driverStandings.json`,
+      query: (season: string) => `${season}/driverStandings.json?limit=100`,
     }),
     getConstructorStandings: builder.query({
-      query: (season: string) => `${season}/constructorStandings.json`,
+      query: (season: string) => `${season}/constructorStandings.json?limit=100`,
     }),
     getResults: builder.query({
-      query: ({ season, race }: GetRaceProps) => `${season}/${race}/results.json`,
+      query: ({ season, race }: GetRaceProps) => `${season}/${race}/results.json?limit=100`,
     }),
     getResultsQualifying: builder.query({
-      query: ({ season, race }: GetRaceProps) => `${season}/${race}/qualifying.json`,
+      query: ({ season, race }: GetRaceProps) => `${season}/${race}/qualifying.json?limit=100`,
     }),
+    // Jolpica's season driver list also has reserves who only drove in practice,
+    // so keep the drivers in the standings. A team's list only has its racers.
     getDrivers: builder.query({
-      query: ({ season, constructor }: GetDriverProps) => `${season}${constructor !== '0' ? `/constructors/${constructor}` : ''}/drivers.json`,
+      async queryFn({ season, constructor }: GetDriverProps, _api, _extra, baseQuery) {
+        const teamPath = constructor !== '0' ? `/constructors/${constructor}` : '';
+        const driversRes = await baseQuery(`${season}${teamPath}/drivers.json?limit=100`);
+        if (driversRes.error || teamPath) return driversRes as any;
+
+        const standingsRes = await baseQuery(`${season}/driverStandings.json?limit=100`);
+        if (standingsRes.error) return { error: standingsRes.error };
+        const standings: { Driver: { driverId: string } }[] =
+          (standingsRes.data as any).MRData.StandingsTable.StandingsLists[0]?.DriverStandings ?? [];
+        // Before the first race there are no standings: show the whole list
+        if (standings.length === 0) return driversRes as any;
+
+        const racers = new Set(standings.map((s) => s.Driver.driverId));
+        const data = driversRes.data as any;
+        const Drivers = data.MRData.DriverTable.Drivers.filter(
+          (d: { driverId: string }) => racers.has(d.driverId)
+        );
+        return { data: { ...data, MRData: { ...data.MRData, DriverTable: { ...data.MRData.DriverTable, Drivers } } } };
+      },
     }),
     getConstructors: builder.query({
-      query: (season: string) => `${season}/constructors.json`,
+      query: (season: string) => `${season}/constructors.json?limit=100`,
     }),
     getDriverSeasons: builder.query({
       query: (driverId: string) => `drivers/${driverId}/seasons.json?limit=100`,
