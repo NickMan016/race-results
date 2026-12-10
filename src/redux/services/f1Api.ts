@@ -23,6 +23,9 @@ export const f1Api = createApi({
     getResults: builder.query({
       query: ({ season, race }: GetRaceProps) => `${season}/${race}/results.json?limit=100`,
     }),
+    getSprintResults: builder.query({
+      query: ({ season, race }: GetRaceProps) => `${season}/${race}/sprint.json?limit=100`,
+    }),
     getResultsQualifying: builder.query({
       query: ({ season, race }: GetRaceProps) => `${season}/${race}/qualifying.json?limit=100`,
     }),
@@ -120,4 +123,5 @@ export const {
   useLazyGetConstructorSeasonsQuery,
   useLazyGetConstructorResultsQuery,
   useGetDriverSeasonStatsQuery,
+  useGetSprintResultsQuery,
 } = f1Api;

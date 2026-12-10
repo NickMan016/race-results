@@ -10,3 +10,5 @@ export * from './ContentSectionResultsRace';
 export * from './ContentSectionResultsQualifying';
 export * from './ContentSectionFlags';
 export * from './ContentSectionLoading';export * from './ContentSectionSeasonChampions';
+
+export * from './RaceResultsTable';
