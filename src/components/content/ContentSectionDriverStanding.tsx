@@ -36,7 +36,7 @@ export const ContentSectionDriverStanding = () => {
                         }`}
                         key={indexHead}
                       >
-                        {indexHead === 0 && value.position}
+                        {indexHead === 0 && (value.position || value.positionText)}
                         {indexHead === 1 &&
                           `${value.Driver.givenName.slice(0, 1)}. ${
                             value.Driver.familyName

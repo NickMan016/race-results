@@ -34,7 +34,7 @@ export const ContentSectionConstructorStanding = () => {
                             }`}
                             key={indexHead}
                           >
-                            {indexHead === 0 && value.position}
+                            {indexHead === 0 && (value.position || value.positionText)}
                             {indexHead === 1 && value.Constructor.name}
                             {indexHead === 2 && value.points}
                           </td>
