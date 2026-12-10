@@ -58,10 +58,12 @@ export const f1Api = createApi({
     getDriverResults: builder.query({
       query: ({ season, driverId }: GetDriverResultsProps) => `${season}/drivers/${driverId}/results.json?limit=100`,
     }),
-    // Jolpica requires a season for standings queries, so check each season the driver raced
+    // Jolpica requires a season for standings queries, so each season is checked
+    // apart. Every champion won a race that year, so only the seasons with a win
+    // are checked, which keeps the requests under Jolpica's rate limit.
     getDriverChampionships: builder.query({
       async queryFn(driverId: string, _api, _extra, baseQuery) {
-        const seasonsRes = await baseQuery(`drivers/${driverId}/seasons.json?limit=100`);
+        const seasonsRes = await baseQuery(`drivers/${driverId}/results/1/seasons.json?limit=100`);
         if (seasonsRes.error) return { error: seasonsRes.error };
         const seasons: { season: string }[] =
           (seasonsRes.data as any).MRData.SeasonTable.Seasons;
