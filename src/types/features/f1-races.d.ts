@@ -78,6 +78,8 @@ export interface Race {
   ThirdPractice?: Schedule;
   Qualifying?: Schedule;
   Sprint?: Schedule;
+  SprintQualifying?: Schedule;
+  SprintShootout?: Schedule;
 }
 
 export interface Circuit {

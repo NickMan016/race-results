@@ -30,6 +30,22 @@ export const ContentSectionRace = () => {
     // console.log(race);
   }, [raceFind, races]);
 
+  // Sprint weekends have no third practice. The sprint's qualifying session was
+  // SprintQualifying from 2024, SprintShootout in 2023, and in 2021-22 the slot
+  // was still the second practice.
+  const sprintQualifying = raceFind.SprintQualifying ?? race?.SprintQualifying;
+  const sprintShootout = raceFind.SprintShootout ?? race?.SprintShootout;
+  const isSprintWeekend = raceFind.ThirdPractice === undefined;
+  const secondSession =
+    isSprintWeekend && sprintQualifying
+      ? { title: "Sprint Qualifying", schedule: sprintQualifying }
+      : isSprintWeekend && sprintShootout
+      ? { title: "Sprint Shootout", schedule: sprintShootout }
+      : {
+          title: "Practice 2",
+          schedule: raceFind.SecondPractice ?? race?.SecondPractice,
+        };
+
 
   return (
     <>
@@ -139,21 +155,9 @@ export const ContentSectionRace = () => {
 
               <div className="flex flex-row justify-between space-x-8 space-y-2">
                 <ContentFormatDate
-                  title={
-                    raceFind.ThirdPractice === undefined
-                      ? "Sprint Qualifying"
-                      : "Practice 2"
-                  }
-                  date={
-                    raceFind.SecondPractice?.date !== undefined
-                      ? raceFind.SecondPractice?.date
-                      : race?.SecondPractice?.date
-                  }
-                  time={
-                    raceFind.SecondPractice?.time !== undefined
-                      ? raceFind.SecondPractice?.time
-                      : race?.SecondPractice?.time
-                  }
+                  title={secondSession.title}
+                  date={secondSession.schedule?.date}
+                  time={secondSession.schedule?.time}
                 />
                 <ContentFormatDate
                   title="Practice 1"
