@@ -163,8 +163,9 @@ export interface Time {
 export interface FastestLap {
   rank: string;
   lap: string;
-  Time: Time;
-  AverageSpeed: AverageSpeed
+  Time?: Time;
+  // Ergast sent it; Jolpica does not
+  AverageSpeed?: AverageSpeed;
 }
 
 export interface AverageSpeed {

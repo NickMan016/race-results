@@ -286,8 +286,7 @@ export const DriverPage = () => {
                                           <div>
                                             Fastest Lap:&nbsp;
                                             {
-                                              selectedResult?.FastestLap.Time
-                                                .time
+                                              selectedResult?.FastestLap.Time?.time
                                             }
                                           </div>
                                           <div>
@@ -305,18 +304,13 @@ export const DriverPage = () => {
                                             Lap:&nbsp;
                                             {selectedResult?.FastestLap.lap}
                                           </div>
-                                          <div>
-                                            Average Speed:&nbsp;
-                                            {
-                                              selectedResult?.FastestLap
-                                                .AverageSpeed.speed
-                                            }
-                                            &nbsp;
-                                            {
-                                              selectedResult?.FastestLap
-                                                .AverageSpeed.units
-                                            }
-                                          </div>
+                                          {selectedResult?.FastestLap.AverageSpeed && (
+                                            <div>
+                                              Average Speed:&nbsp;
+                                              {selectedResult.FastestLap.AverageSpeed.speed}&nbsp;
+                                              {selectedResult.FastestLap.AverageSpeed.units}
+                                            </div>
+                                          )}
                                         </div>
                                       )}
                                     </div>
