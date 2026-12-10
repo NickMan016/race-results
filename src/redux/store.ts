@@ -24,8 +24,11 @@ const reducer = combineReducers({
 
 const persistedReducer = persistReducer(
   {
-    key: "root",
+    // Renamed from "root" so state saved by older versions is ignored
+    key: "race-results",
     storage,
+    // RTK Query caches should not be persisted
+    blacklist: [f1Api.reducerPath, countriesApi.reducerPath, f1InfoApi.reducerPath],
   },
   reducer
 );

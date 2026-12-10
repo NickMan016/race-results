@@ -207,7 +207,7 @@ export const f1Slice = createSlice({
         (state, action: PayloadAction<F1APIBaseResponse>) => {
           const data = action.payload.MRData as RacesApiResponse;
           state.loadRace = true;
-          state.race = data.RaceTable.Races[0];
+          state.race = data.RaceTable.Races[0] ?? initialState.race;
         }
       )
       .addMatcher(

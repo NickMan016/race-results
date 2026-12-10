@@ -40,7 +40,8 @@ export const ContentSectionResultsRace = () => {
   const { loadResults } = useSelector(selectLoadContent);
   const [flagUrl, setFlagUrl] = useState("");
   const { data } = useGetFlagsByCountryQuery(
-    raceResults.Circuit.Location.country
+    raceResults.Circuit.Location.country,
+    { skip: !raceResults.Circuit.Location.country }
   ) as CountriesAPIBaseResponse;
 
   useEffect(() => {

@@ -57,7 +57,8 @@ export const AboutRacePage = () => {
   const { loadResults, loadQualifying } = useSelector(selectLoadContent);
   const [flagUrl, setFlagUrl] = useState("");
   const { data } = useGetFlagsByCountryQuery(
-    race?.Circuit.Location.country || ""
+    race?.Circuit.Location.country || "",
+    { skip: !race?.Circuit.Location.country }
   ) as CountriesAPIBaseResponse;
   const [getResults] = useLazyGetResultsQuery();
   const [getQualifying] = useLazyGetResultsQualifyingQuery();

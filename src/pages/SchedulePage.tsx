@@ -47,7 +47,7 @@ export const SchedulePage = () => {
           <div className="grid grid-cols-6 gap-5">
             {races.map((value, index) => (
               <React.Fragment key={index}>
-                {parseInt(value.round) < parseInt(nextRace.round) && (
+                {(nextRace.round === "" || parseInt(value.round) < parseInt(nextRace.round)) && (
                   <ContentSectionRaceScheduleFinished
                     race={value}
                     key={index}

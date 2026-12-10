@@ -14,7 +14,8 @@ export const ContentSectionRaceScheduleFinished = ({
   const dispatch = useDispatch();
   const [flagUrl, setFlagUrl] = useState("");
   const { data } = useGetFlagsByCountryQuery(
-    race.Circuit.Location.country
+    race.Circuit.Location.country,
+    { skip: !race.Circuit.Location.country }
   ) as CountriesAPIBaseResponse;
 
   useEffect(() => {

@@ -21,7 +21,8 @@ export const ContentSectionRace = () => {
   const [race, setRace] = useState<Race>();
   const [flagUrl, setFlagUrl] = useState("");
   const { data } = useGetFlagsByCountryQuery(
-    raceFind.Circuit.Location.country
+    raceFind.Circuit.Location.country,
+    { skip: !raceFind.Circuit.Location.country }
   ) as CountriesAPIBaseResponse;
 
   useEffect(() => {
@@ -56,6 +57,18 @@ export const ContentSectionRace = () => {
     <>
       {!loadRace ? (
         <ContentSectionLoading />
+      ) : raceFind.round === "" ? (
+        <ContentSection title="Next Race">
+          <div className="col-span-2 flex items-center justify-center space-x-4 py-4">
+            <FontAwesomeIcon
+              icon={faCalendarXmark}
+              className="text-[#EE0000] text-4xl"
+            />
+            <p className="text-base text-gray-950 dark:text-gray-400">
+              The season is over. The next calendar is not available yet.
+            </p>
+          </div>
+        </ContentSection>
       ) : (
         <ContentSection title={raceFind.raceName}>
           <div className="col-span-2 sm:col-span-1">

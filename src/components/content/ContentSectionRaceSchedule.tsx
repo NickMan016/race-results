@@ -15,7 +15,8 @@ export const ContentSectionRaceSchedule = ({
 }: ContentSectionRaceScheduleProps) => {
   const [flagUrl, setFlagUrl] = useState("");
   const { data } = useGetFlagsByCountryQuery(
-    race.Circuit.Location.country
+    race.Circuit.Location.country,
+    { skip: !race.Circuit.Location.country }
   ) as CountriesAPIBaseResponse;
   const datePractice = moment(
     `${race.FirstPractice?.date}T${
