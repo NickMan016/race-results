@@ -3,7 +3,7 @@ import { GetConstructorResultsProps, GetDriverProps, GetDriverResultsProps, GetR
 
 export const f1Api = createApi({
   reducerPath: "f1Api",
-  baseQuery: fetchBaseQuery({ baseUrl: "https://ergast.com/api/f1/" }),
+  baseQuery: fetchBaseQuery({ baseUrl: "https://api.jolpi.ca/ergast/f1/" }),
   endpoints: (builder) => ({
     getCurrentSeason: builder.query({
       query: () => 'current/seasons.json',
@@ -38,8 +38,24 @@ export const f1Api = createApi({
     getDriverResults: builder.query({
       query: ({ season, driverId }: GetDriverResultsProps) => `${season}/drivers/${driverId}/results.json?limit=100`,
     }),
+    // Jolpica requires a season for standings queries, so check each season the driver raced
     getDriverChampionships: builder.query({
-      query: ( driverId: string ) => `drivers/${driverId}/driverStandings/1.json`,
+      async queryFn(driverId: string, _api, _extra, baseQuery) {
+        const seasonsRes = await baseQuery(`drivers/${driverId}/seasons.json?limit=100`);
+        if (seasonsRes.error) return { error: seasonsRes.error };
+        const seasons: { season: string }[] =
+          (seasonsRes.data as any).MRData.SeasonTable.Seasons;
+        const StandingsLists = [];
+        for (const { season } of seasons) {
+          // Jolpica allows ~4 requests per second
+          await new Promise((resolve) => setTimeout(resolve, 300));
+          const res = await baseQuery(`${season}/drivers/${driverId}/driverStandings.json`);
+          if (res.error) return { error: res.error };
+          const list = (res.data as any).MRData.StandingsTable.StandingsLists[0];
+          if (list?.DriverStandings[0]?.position === "1") StandingsLists.push(list);
+        }
+        return { data: { MRData: { StandingsTable: { StandingsLists } } } as any };
+      },
     }),
     getConstructorSeasons: builder.query({
       query: (constructorId: string) => `constructors/${constructorId}/seasons.json?limit=100`,
