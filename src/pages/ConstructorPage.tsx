@@ -20,24 +20,12 @@ import {
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faChevronRight, faCircle } from "@fortawesome/free-solid-svg-icons";
 import { Result } from "../types";
+import { isFinished } from "../utils/raceStatus";
 
 const headTable = [
   { text: "", center: true },
   { text: "Race", center: false },
   { text: "Circuit", center: false },
-];
-
-const allowedStatus = [
-  "Finished",
-  "+1 Lap",
-  "+2 Laps",
-  "+3 Laps",
-  "+4 Laps",
-  "+5 Laps",
-  "+6 Laps",
-  "+7 Laps",
-  "+8 Laps",
-  "+9 Laps",
 ];
 
 export const ConstructorPage = () => {
@@ -223,9 +211,7 @@ export const ConstructorPage = () => {
                                           <div className="mt-1">
                                             <div>
                                               Status:&nbsp;
-                                              {allowedStatus.includes(
-                                                value.status || ""
-                                              ) ? (
+                                              {isFinished(value.status || "") ? (
                                                 <FontAwesomeIcon
                                                   icon={faCircle}
                                                   className="text-green-600"

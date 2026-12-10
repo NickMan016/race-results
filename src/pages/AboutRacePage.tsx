@@ -17,6 +17,7 @@ import { useEffect } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCircle } from "@fortawesome/free-solid-svg-icons";
 import { getFlagUrl } from "../utils/flags";
+import { isFinished, getResultTime } from "../utils/raceStatus";
 
 const headTable: HeadTable[] = [
   { text: "Pos.", center: true },
@@ -34,19 +35,6 @@ const headTableQualifying: HeadTable[] = [
   { text: "Q1", center: true },
   { text: "Q2", center: true },
   { text: "Q3", center: true },
-];
-
-const allowedStatus = [
-  "Finished",
-  "+1 Lap",
-  "+2 Laps",
-  "+3 Laps",
-  "+4 Laps",
-  "+5 Laps",
-  "+6 Laps",
-  "+7 Laps",
-  "+8 Laps",
-  "+9 Laps",
 ];
 
 export const AboutRacePage = () => {
@@ -155,15 +143,10 @@ export const AboutRacePage = () => {
                             `${value.Driver.givenName} ${value.Driver.familyName}`}
                           {indexHead === 2 && value.Constructor.name}
                           {indexHead === 3 &&
-                            `${
-                              value.Time?.time ||
-                              (allowedStatus.includes(value.status)
-                                ? value.status
-                                : "No Time")
-                            }`}
+                            getResultTime(value, raceResults.Results[0]?.laps)}
                           {indexHead === 4 && (
                             <>
-                              {allowedStatus.includes(value.status) ? (
+                              {isFinished(value.status) ? (
                                 <FontAwesomeIcon
                                   icon={faCircle}
                                   className="text-green-600"
